@@ -7,7 +7,7 @@ categories = ["cryptography::cryptocurrencies"]
 authors = ["Zoe Faltibà <zoefaltiba@gmail.com>"]
 homepage = "https://rgb.info"
 repository = "https://github.com/rgb-protocol/rgb-schemas"
-rust-version = "1.85.0"
+rust-version = "1.89.0"
 edition = "2021"
 license = "Apache-2.0"
 
