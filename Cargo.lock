@@ -859,7 +859,7 @@ dependencies = [
 
 [[package]]
 name = "rgb-schemas"
-version = "0.11.2-rc.2"
+version = "0.11.2-rc.3"
 dependencies = [
  "amplify",
  "rgb-aluvm",
