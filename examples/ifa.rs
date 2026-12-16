@@ -6,7 +6,7 @@ use common::{
 use rgbstd::containers::{ConsignmentExt, FileContent};
 use rgbstd::contract::{FilterIncludeAll, FungibleAllocation, IssuerWrapper};
 use rgbstd::invoice::Precision;
-use rgbstd::stl::{AssetSpec, RejectListUrl};
+use rgbstd::stl::{Name, RejectListUrl, UnicodeTicker};
 use rgbstd::{Amount, ChainNet, Txid};
 use schemata::dumb::NoResolver;
 use schemata::InflatableFungibleAsset;
@@ -15,7 +15,8 @@ fn main() {
     let beneficiary_1 = genesis_seal(BENEFICIARY_TXID, 1, 100_001);
     let beneficiary_2 = genesis_seal(BENEFICIARY_TXID, 2, 100_002);
 
-    let spec = AssetSpec::new("TEST", "Test asset", Precision::CentiMicro);
+    let ticker = UnicodeTicker::from("₮EST");
+    let name = Name::from("Test asset");
 
     let terms = default_terms();
 
@@ -36,8 +37,12 @@ fn main() {
             ChainNet::BitcoinTestnet4,
         )
         .unwrap()
-        .add_global_state("spec", spec)
-        .expect("invalid spec")
+        .add_global_state("ticker", ticker)
+        .expect("invalid ticker")
+        .add_global_state("name", name)
+        .expect("invalid name")
+        .add_global_state("precision", Precision::CentiMicro)
+        .expect("invalid precision")
         .add_global_state("terms", terms)
         .expect("invalid contract terms")
         .add_global_state("issuedSupply", issued_supply)
@@ -77,7 +82,9 @@ fn main() {
         .allocations(&FilterIncludeAll)
         .map(|res| res.expect("state read failure"));
     eprintln!("\nThe issued contract:");
-    eprintln!("{}", serde_json::to_string(&contract.spec()).unwrap());
+    eprintln!("ticker={}", contract.ticker());
+    eprintln!("name={}", contract.name());
+    eprintln!("precision={:?}", contract.precision());
 
     for FungibleAllocation {
         seal,

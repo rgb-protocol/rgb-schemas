@@ -41,27 +41,28 @@ use rgbstd::schema::{
     OwnedStateSchema, Schema, TransitionSchema,
 };
 use rgbstd::stl::{
-    rgb_burn_stl, AssetSpec, BurnReason, ContractTerms, RejectListUrl, StandardTypes,
+    rgb_burn_stl, rgb_unicode_ticker_stl, BurnReason, ContractTerms, Details, Name, RejectListUrl,
+    StandardTypes, UnicodeTicker,
 };
 use rgbstd::validation::{Scripts, TypeLibs};
 use rgbstd::vm::RgbIsa;
 use rgbstd::{
-    rgbasm, Amount, AssignmentType, ContractId, GlobalDetails, MetaDetails, SchemaId,
+    rgbasm, Amount, AssignmentType, ContractId, GlobalDetails, MetaDetails, Precision, SchemaId,
     TransitionDetails,
 };
 
 use crate::{
     ERRNO_BURN_MISMATCH, ERRNO_BURN_ZERO, ERRNO_INFLATION_EXCEEDS_ALLOWANCE,
     ERRNO_INFLATION_MISMATCH, ERRNO_ISSUED_MISMATCH, ERRNO_NON_EQUAL_IN_OUT, GS_BURNED_ASSET,
-    GS_BURNED_INFLATION, GS_BURN_REASON, GS_ISSUED_SUPPLY, GS_LINKED_FROM_CONTRACT,
-    GS_LINKED_TO_CONTRACT, GS_MAX_SUPPLY, GS_NOMINAL, GS_REJECT_LIST_URL, GS_TERMS,
-    MS_ALLOWED_INFLATION, OS_ASSET, OS_INFLATION, OS_LINK, TS_BURN, TS_INFLATION, TS_LINK,
-    TS_TRANSFER, TS_TRANSFER_INFLATION, TS_TRANSFER_LINK,
+    GS_BURNED_INFLATION, GS_BURN_REASON, GS_DETAILS, GS_ISSUED_SUPPLY, GS_LINKED_FROM_CONTRACT,
+    GS_LINKED_TO_CONTRACT, GS_MAX_SUPPLY, GS_NAME, GS_PRECISION, GS_REJECT_LIST_URL, GS_TERMS,
+    GS_TICKER, MS_ALLOWED_INFLATION, OS_ASSET, OS_INFLATION, OS_LINK, TS_BURN, TS_INFLATION,
+    TS_LINK, TS_TRANSFER, TS_TRANSFER_INFLATION, TS_TRANSFER_LINK,
 };
 
 pub const IFA_SCHEMA_ID: SchemaId = SchemaId::from_array([
-    0x03, 0x69, 0xfd, 0x90, 0xf3, 0x56, 0xb5, 0x75, 0x2a, 0xc1, 0x02, 0x72, 0x5d, 0xf6, 0x3c, 0xc8,
-    0x61, 0xca, 0xc8, 0x43, 0xd9, 0x82, 0xfa, 0xcd, 0x61, 0x86, 0x0f, 0x1a, 0x15, 0xda, 0xc0, 0xe9,
+    0xac, 0x93, 0xd1, 0xb8, 0x1e, 0x90, 0x05, 0x67, 0x56, 0x37, 0x43, 0xf1, 0x45, 0x89, 0x2f, 0x8e,
+    0x83, 0xa1, 0xde, 0xad, 0xed, 0xcb, 0xf2, 0x35, 0xe8, 0x63, 0xd8, 0x0d, 0xa6, 0xa3, 0x78, 0x14,
 ]);
 
 /// Field name of the global state carrying the burned amount for `assignment_type`.
@@ -237,7 +238,7 @@ pub(crate) fn ifa_lib_burn() -> Lib {
 }
 
 fn ifa_standard_types() -> StandardTypes {
-    StandardTypes::new([rgb_contract_id_stl(), rgb_burn_stl()])
+    StandardTypes::new([rgb_contract_id_stl(), rgb_unicode_ticker_stl(), rgb_burn_stl()])
 }
 
 fn ifa_schema() -> Schema {
@@ -256,9 +257,21 @@ fn ifa_schema() -> Schema {
             },
         },
         global_types: tiny_bmap! {
-            GS_NOMINAL => GlobalDetails {
-                global_state_schema: GlobalStateSchema::once(types.get("RGBContract.AssetSpec")),
-                name: fname!("spec"),
+            GS_TICKER => GlobalDetails {
+                global_state_schema: GlobalStateSchema::once(types.get("RGBUnicodeTicker.UnicodeTicker")),
+                name: fname!("ticker"),
+            },
+            GS_NAME => GlobalDetails {
+                global_state_schema: GlobalStateSchema::once(types.get("RGBContract.Name")),
+                name: fname!("name"),
+            },
+            GS_DETAILS => GlobalDetails {
+                global_state_schema: GlobalStateSchema::once(types.get("RGBContract.Details")),
+                name: fname!("details"),
+            },
+            GS_PRECISION => GlobalDetails {
+                global_state_schema: GlobalStateSchema::once(types.get("RGBContract.Precision")),
+                name: fname!("precision"),
             },
             GS_TERMS => GlobalDetails {
                 global_state_schema: GlobalStateSchema::once(types.get("RGBContract.ContractTerms")),
@@ -318,7 +331,10 @@ fn ifa_schema() -> Schema {
         genesis: GenesisSchema {
             metadata: none!(),
             globals: tiny_bmap! {
-                GS_NOMINAL => Occurrences::Once,
+                GS_TICKER => Occurrences::Once,
+                GS_NAME => Occurrences::Once,
+                GS_DETAILS => Occurrences::NoneOrOnce,
+                GS_PRECISION => Occurrences::Once,
                 GS_TERMS => Occurrences::Once,
                 GS_ISSUED_SUPPLY => Occurrences::Once,
                 GS_MAX_SUPPLY => Occurrences::Once,
@@ -482,13 +498,38 @@ impl<S: ContractStateRead> SchemaWrapper<S> for IfaWrapper<S> {
 }
 
 impl<S: ContractStateRead> IfaWrapper<S> {
-    pub fn spec(&self) -> AssetSpec {
+    pub fn ticker(&self) -> UnicodeTicker {
         let strict_val = &self
             .0
-            .global("spec")
+            .global("ticker")
             .next()
-            .expect("IFA requires global state `spec` to have at least one item");
-        AssetSpec::from_strict_val_unchecked(strict_val)
+            .expect("IFA requires global state `ticker` to have at least one item");
+        UnicodeTicker::from_strict_val_unchecked(strict_val)
+    }
+
+    pub fn name(&self) -> Name {
+        let strict_val = &self
+            .0
+            .global("name")
+            .next()
+            .expect("IFA requires global state `name` to have at least one item");
+        Name::from_strict_val_unchecked(strict_val)
+    }
+
+    pub fn details(&self) -> Option<Details> {
+        self.0
+            .global("details")
+            .next()
+            .map(|strict_val| Details::from_strict_val_unchecked(&strict_val))
+    }
+
+    pub fn precision(&self) -> Precision {
+        let strict_val = &self
+            .0
+            .global("precision")
+            .next()
+            .expect("IFA requires global state `precision` to have at least one item");
+        Precision::from_strict_val_unchecked(strict_val)
     }
 
     pub fn contract_terms(&self) -> ContractTerms {

@@ -44,3 +44,7 @@ log = [
 fs = [
     "rgb-ops/fs",
 ]
+
+[patch.crates-io]
+rgb-ops = { git = "https://github.com/rgb-protocol/rgb-ops", rev = "9eefab3" }
+rgb-invoicing = { git = "https://github.com/rgb-protocol/rgb-ops", rev = "9eefab3" }

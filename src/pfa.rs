@@ -33,19 +33,22 @@ use rgbstd::schema::{
     AssignmentDetails, FungibleType, GenesisSchema, GlobalDetails, GlobalStateSchema, Occurrences,
     OwnedStateSchema, Schema, TransitionSchema,
 };
-use rgbstd::stl::{rgb_contract_stl, AssetSpec, ContractTerms, StandardTypes};
+use rgbstd::stl::{
+    rgb_unicode_ticker_stl, ContractTerms, Details, Name, StandardTypes, UnicodeTicker,
+};
 use rgbstd::validation::{Scripts, TypeLibs};
 use rgbstd::vm::RgbIsa;
-use rgbstd::{rgbasm, Amount, SchemaId, TransitionDetails};
+use rgbstd::{rgbasm, Amount, Precision, SchemaId, TransitionDetails};
 
 use crate::{
     ERRNO_INVALID_SIGNATURE, ERRNO_ISSUED_MISMATCH, ERRNO_MISSING_PUBKEY, ERRNO_NON_EQUAL_IN_OUT,
-    GS_ISSUED_SUPPLY, GS_NOMINAL, GS_PUBKEY, GS_TERMS, OS_ASSET, TS_TRANSFER,
+    GS_DETAILS, GS_ISSUED_SUPPLY, GS_NAME, GS_PRECISION, GS_PUBKEY, GS_TERMS, GS_TICKER, OS_ASSET,
+    TS_TRANSFER,
 };
 
 pub const PFA_SCHEMA_ID: SchemaId = SchemaId::from_array([
-    0xed, 0xe0, 0x1d, 0xdc, 0x6d, 0x44, 0x07, 0xbf, 0x93, 0x4e, 0xfa, 0x1f, 0x06, 0xcb, 0x51, 0x79,
-    0x25, 0xb7, 0x72, 0xc0, 0xac, 0xf1, 0x10, 0x38, 0xba, 0xd4, 0x0d, 0x19, 0xd8, 0xe7, 0xf2, 0x55,
+    0xe6, 0x52, 0xfb, 0x21, 0x0b, 0x02, 0xbd, 0xdb, 0x72, 0x7a, 0x87, 0x1f, 0x46, 0x9c, 0xf4, 0x5c,
+    0x7e, 0xe3, 0xbc, 0x66, 0x9d, 0x47, 0x1a, 0xe9, 0x43, 0xb1, 0x8d, 0x24, 0xa4, 0x32, 0x93, 0xf3,
 ]);
 
 pub(crate) fn pfa_lib_transition() -> Lib {
@@ -85,7 +88,7 @@ pub(crate) fn pfa_lib_genesis() -> Lib {
         .expect("wrong non-inflatable asset script")
 }
 
-fn pfa_standard_types() -> StandardTypes { StandardTypes::with(rgb_contract_stl()) }
+fn pfa_standard_types() -> StandardTypes { StandardTypes::with(rgb_unicode_ticker_stl()) }
 
 fn pfa_schema() -> Schema {
     let types = pfa_standard_types();
@@ -101,9 +104,21 @@ fn pfa_schema() -> Schema {
         name: tn!("PermissionedFungibleAsset"),
         meta_types: none!(),
         global_types: tiny_bmap! {
-            GS_NOMINAL => GlobalDetails {
-                global_state_schema: GlobalStateSchema::once(types.get("RGBContract.AssetSpec")),
-                name: fname!("spec"),
+            GS_TICKER => GlobalDetails {
+                global_state_schema: GlobalStateSchema::once(types.get("RGBUnicodeTicker.UnicodeTicker")),
+                name: fname!("ticker"),
+            },
+            GS_NAME => GlobalDetails {
+                global_state_schema: GlobalStateSchema::once(types.get("RGBContract.Name")),
+                name: fname!("name"),
+            },
+            GS_DETAILS => GlobalDetails {
+                global_state_schema: GlobalStateSchema::once(types.get("RGBContract.Details")),
+                name: fname!("details"),
+            },
+            GS_PRECISION => GlobalDetails {
+                global_state_schema: GlobalStateSchema::once(types.get("RGBContract.Precision")),
+                name: fname!("precision"),
             },
             GS_TERMS => GlobalDetails {
                 global_state_schema: GlobalStateSchema::once(types.get("RGBContract.ContractTerms")),
@@ -128,7 +143,10 @@ fn pfa_schema() -> Schema {
         genesis: GenesisSchema {
             metadata: none!(),
             globals: tiny_bmap! {
-                GS_NOMINAL => Occurrences::Once,
+                GS_TICKER => Occurrences::Once,
+                GS_NAME => Occurrences::Once,
+                GS_DETAILS => Occurrences::NoneOrOnce,
+                GS_PRECISION => Occurrences::Once,
                 GS_TERMS => Occurrences::Once,
                 GS_ISSUED_SUPPLY => Occurrences::Once,
                 GS_PUBKEY => Occurrences::Once,
@@ -195,13 +213,38 @@ impl<S: ContractStateRead> SchemaWrapper<S> for PfaWrapper<S> {
 }
 
 impl<S: ContractStateRead> PfaWrapper<S> {
-    pub fn spec(&self) -> AssetSpec {
+    pub fn ticker(&self) -> UnicodeTicker {
         let strict_val = &self
             .0
-            .global("spec")
+            .global("ticker")
             .next()
-            .expect("PFA requires global state `spec` to have at least one item");
-        AssetSpec::from_strict_val_unchecked(strict_val)
+            .expect("PFA requires global state `ticker` to have at least one item");
+        UnicodeTicker::from_strict_val_unchecked(strict_val)
+    }
+
+    pub fn name(&self) -> Name {
+        let strict_val = &self
+            .0
+            .global("name")
+            .next()
+            .expect("PFA requires global state `name` to have at least one item");
+        Name::from_strict_val_unchecked(strict_val)
+    }
+
+    pub fn details(&self) -> Option<Details> {
+        self.0
+            .global("details")
+            .next()
+            .map(|strict_val| Details::from_strict_val_unchecked(&strict_val))
+    }
+
+    pub fn precision(&self) -> Precision {
+        let strict_val = &self
+            .0
+            .global("precision")
+            .next()
+            .expect("PFA requires global state `precision` to have at least one item");
+        Precision::from_strict_val_unchecked(strict_val)
     }
 
     pub fn contract_terms(&self) -> ContractTerms {

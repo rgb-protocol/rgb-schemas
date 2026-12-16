@@ -25,11 +25,6 @@
 //! - The "mint" transition consumes its mint right, the "propagate" transition allows to multiply
 //!   and distribute allocations of the mint right
 //!
-//! Also, instead of an `AssetSpec`, the asset nominals are separate global states: the ticker is a
-//! [`UnicodeTicker`], so it is not restricted to ASCII alphanumerics like [`Ticker`].
-//!
-//! [`Ticker`]: rgbstd::stl::Ticker
-//!
 //! A mint transition is only valid once its `Claim::Lock` has been confirmed by the bridge at the
 //! genesis `bridgeLocation`. The schema script only pushes the claim; confirmation is up to the
 //! caller's `ResolveClaim` implementation, which must verify that the bridge holds a lock under the
@@ -58,8 +53,8 @@ use rgbstd::schema::{
     OwnedStateSchema, Schema, TransitionSchema,
 };
 use rgbstd::stl::{
-    rgb_bridge_stl, rgb_burn_stl, BridgeLocation, BurnReason, ContractTerms, Details, Name,
-    RejectListLocation, StandardTypes, UnicodeTicker,
+    rgb_bridge_stl, rgb_burn_stl, rgb_unicode_ticker_stl, BridgeLocation, BurnReason,
+    ContractTerms, Details, Name, RejectListLocation, StandardTypes, UnicodeTicker,
 };
 use rgbstd::validation::{Scripts, TypeLibs};
 use rgbstd::vm::RgbIsa;
@@ -78,8 +73,8 @@ use crate::{
 };
 
 pub const BFA_SCHEMA_ID: SchemaId = SchemaId::from_array([
-    0xdc, 0x8d, 0x31, 0x65, 0x51, 0x10, 0x9d, 0x0c, 0x58, 0x56, 0x4e, 0xef, 0x0e, 0x78, 0x79, 0xb8,
-    0xdb, 0x50, 0xc9, 0x47, 0xec, 0x99, 0x38, 0x70, 0xe9, 0xd5, 0xfd, 0x9f, 0xe1, 0xaf, 0x6f, 0x9a,
+    0xda, 0xa5, 0xf5, 0xbc, 0xcc, 0x01, 0x70, 0x51, 0x74, 0xa8, 0x7a, 0xbf, 0x4a, 0x42, 0x1f, 0x87,
+    0x7e, 0x87, 0x81, 0xb1, 0x1c, 0x8d, 0xd5, 0x09, 0xad, 0x4e, 0xc3, 0x98, 0x4e, 0xb6, 0x18, 0xaf,
 ]);
 
 pub(crate) fn bfa_lib_transfer() -> Lib {
@@ -158,7 +153,12 @@ pub(crate) fn bfa_lib_burn() -> Lib {
 }
 
 fn bfa_standard_types() -> StandardTypes {
-    StandardTypes::new([rgb_contract_id_stl(), rgb_bridge_stl(), rgb_burn_stl()])
+    StandardTypes::new([
+        rgb_contract_id_stl(),
+        rgb_unicode_ticker_stl(),
+        rgb_bridge_stl(),
+        rgb_burn_stl(),
+    ])
 }
 
 fn bfa_schema() -> Schema {
@@ -175,7 +175,7 @@ fn bfa_schema() -> Schema {
         },
         global_types: tiny_bmap! {
             GS_TICKER => GlobalDetails {
-                global_state_schema: GlobalStateSchema::once(types.get("RGBBridge.UnicodeTicker")),
+                global_state_schema: GlobalStateSchema::once(types.get("RGBUnicodeTicker.UnicodeTicker")),
                 name: fname!("ticker"),
             },
             GS_NAME => GlobalDetails {

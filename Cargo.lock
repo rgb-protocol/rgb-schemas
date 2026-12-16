@@ -814,8 +814,7 @@ dependencies = [
 [[package]]
 name = "rgb-invoicing"
 version = "0.11.2-rc.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b9caf7238b7f5437d19bcfaaea387ba15832e9dd1b23a198498dedffff983116"
+source = "git+https://github.com/rgb-protocol/rgb-ops?rev=9eefab3#9eefab378b7c708cc4f2689a586474da381b1716"
 dependencies = [
  "amplify",
  "amplify_derive",
@@ -835,8 +834,7 @@ dependencies = [
 [[package]]
 name = "rgb-ops"
 version = "0.11.2-rc.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d189cd8b1e316256a9d8763bfb1a648cfb058ffbc23d91993b436c6596125a5d"
+source = "git+https://github.com/rgb-protocol/rgb-ops?rev=9eefab3#9eefab378b7c708cc4f2689a586474da381b1716"
 dependencies = [
  "amplify",
  "amplify_derive",
