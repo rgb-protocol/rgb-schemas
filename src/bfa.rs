@@ -73,8 +73,8 @@ use crate::{
 };
 
 pub const BFA_SCHEMA_ID: SchemaId = SchemaId::from_array([
-    0xda, 0xa5, 0xf5, 0xbc, 0xcc, 0x01, 0x70, 0x51, 0x74, 0xa8, 0x7a, 0xbf, 0x4a, 0x42, 0x1f, 0x87,
-    0x7e, 0x87, 0x81, 0xb1, 0x1c, 0x8d, 0xd5, 0x09, 0xad, 0x4e, 0xc3, 0x98, 0x4e, 0xb6, 0x18, 0xaf,
+    0xf1, 0xb5, 0xd9, 0xd5, 0x64, 0xf1, 0x59, 0xbb, 0x22, 0x1b, 0xa8, 0x9a, 0x1d, 0x72, 0x69, 0xa4,
+    0x43, 0xa5, 0x4c, 0xf5, 0x78, 0xe8, 0x15, 0x9b, 0xb7, 0x27, 0x38, 0x98, 0x70, 0x8e, 0x04, 0x89,
 ]);
 
 pub(crate) fn bfa_lib_transfer() -> Lib {
@@ -243,7 +243,7 @@ fn bfa_schema() -> Schema {
         genesis: GenesisSchema {
             metadata: none!(),
             globals: tiny_bmap! {
-                GS_TICKER => Occurrences::Once,
+                GS_TICKER => Occurrences::NoneOrOnce,
                 GS_NAME => Occurrences::Once,
                 GS_DETAILS => Occurrences::NoneOrOnce,
                 GS_PRECISION => Occurrences::Once,
@@ -419,13 +419,11 @@ impl<S: ContractStateRead> SchemaWrapper<S> for BfaWrapper<S> {
 }
 
 impl<S: ContractStateRead> BfaWrapper<S> {
-    pub fn ticker(&self) -> UnicodeTicker {
-        let strict_val = &self
-            .0
+    pub fn ticker(&self) -> Option<UnicodeTicker> {
+        self.0
             .global("ticker")
             .next()
-            .expect("BFA requires global state `ticker` to have at least one item");
-        UnicodeTicker::from_strict_val_unchecked(strict_val)
+            .map(|strict_val| UnicodeTicker::from_strict_val_unchecked(&strict_val))
     }
 
     pub fn name(&self) -> Name {

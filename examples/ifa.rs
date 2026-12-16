@@ -82,7 +82,9 @@ fn main() {
         .allocations(&FilterIncludeAll)
         .map(|res| res.expect("state read failure"));
     eprintln!("\nThe issued contract:");
-    eprintln!("ticker={}", contract.ticker());
+    if let Some(ticker) = contract.ticker() {
+        eprintln!("ticker={ticker}");
+    }
     eprintln!("name={}", contract.name());
     eprintln!("precision={:?}", contract.precision());
 

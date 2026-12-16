@@ -81,7 +81,9 @@ fn main() {
         .contract_wrapper::<BridgedFungibleAsset>(contract_id)
         .unwrap();
     eprintln!("\nThe issued contract:");
-    eprintln!("ticker={}", contract.ticker());
+    if let Some(ticker) = contract.ticker() {
+        eprintln!("ticker={ticker}");
+    }
     eprintln!("name={}", contract.name());
     eprintln!("precision={:?}", contract.precision());
     eprintln!("bridgeLocation={:?}", contract.bridge_location());

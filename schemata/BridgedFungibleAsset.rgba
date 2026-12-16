@@ -1,5 +1,5 @@
 -----BEGIN RGB SCHEMA DEFINITION-----
-Id: rgb:sch:2qX1vMwBcFF0qHq~SkIfh36HgbEcjdUJrU7DmE62GK8#mentor-courage-tiger
+Id: rgb:sch:8bXZ1WTxWbsiG6iaHXJppEOlTPV46BWbtyc4mHCOBIk#british-organic-hippie
 Name: BridgedFungibleAsset
 Type-Lib: RGBContract
 Type-Lib: RGBCommit
@@ -11,7 +11,7 @@ Type-Lib: Bitcoin
 Alu-Lib: alu:J7VIDol0-~Ajyj93-H_GVx5y-RGUYpuS-hd1K4G8-wBg~usQ#solar-soviet-exodus
 Alu-Lib: alu:Q6d_Yx4G-KcYDHUi-cva6326-u~Y190j-tKbdtW9-Cz5I6S4#easy-square-open
 Alu-Lib: alu:W9Hi9zhA-gUjLYzF-NhR4Yfj-tNdewvr-ID9ub3O-L22NOiM#torso-friend-morgan
-Check-SHA256: 641f674a04ca2960002218c70e75986b8fcec6a959a56060fd83da0f5f0ff5e0
+Check-SHA256: 16b02ab6c8a1e825017acfaf7522d9507c5902a6c90e3b044a96c8dd0f324bff
 
 000z1a%p5|Wn@NmZf9v?Y-K@nb7gb^>jRpsI>&W=eSVoJROB=MmTSE@-|3xV-*^9s4Vg{}dFl&dWoB=3
 WkPIkV`~i22V0BBR5&sPN*yA;lp<^AQ;QQiCWsumMiT;fc;H-Y_W=L^1$1R{ZFAZOh>TceV><CWmAB0r
@@ -24,7 +24,7 @@ aB^j1X>)0BZomt)qKWr<QuP@GFJq%f5UA(l_8~<0I5|bl;Su|so$D3>000hRa%p5|WlV2lVRUJ4ZovzS
 OvAjp)Wd0G7^?Q3_^*l!9d(?#-IWfnEyH(95C9MV|NjbNb#iV}Wnpt~Zo&&VW{atsubxM#AU<@8uwR~2
 PNZoU@J)nEQbt%4(fdyU000VdWol((bWCY;bi)fp=f&+;X=qQS2X@W(QDP8`OE<e_tI<ja;WMU4anE)E
 000JbX=7_;as!|b0SF3Vb8}^MPj_x*au6r14*&^lX>My$X=iA3P#>)i010hrZgf&<XJ~Xz9{>o^2LS*9
-0Nn=w0098G3jqKD0K5wT0098K3jqKD0Kf|Y0098P3jhEC0K*Fb00963tPcPH0RXKJ0RaF100v4Q00Q3!
+0Nn=w0098G3jqKD0K5wT0098K3jqKD0Kf|Y0098P3jhEC0K*Fa00963tPcPH0RXKJ0RaF100v4Q00Q3!
 00031!3zKY0RRJ_4*&rF|Ev!H009844*&rF{{R77(c<?wK!HfhV=+yI9vFT*O?B)qtbqNwz0NOfjXEO$
 00d%na&Al?00G_y0RRC20jv)J0096100eAlZfi{+0qX+++6Msu0RRE54*>uH00E#60RaF10VlOc4vBR9
 2=b5J$M|J&=Oji^if&35bt{3qz!*Qe!~g&UZE0?FP9FdO0j&=K00962tq%bJ|Nj69aB^>OVP|1<Wl$dg

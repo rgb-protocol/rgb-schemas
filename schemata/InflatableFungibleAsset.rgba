@@ -1,5 +1,5 @@
 -----BEGIN RGB SCHEMA DEFINITION-----
-Id: rgb:sch:rJPRuB6QBWdWN0PxRYkvjoOh3q3ty~I16GPYDaajeBQ#avalon-vista-elegant
+Id: rgb:sch:pzjhMFcEPBzr5KymL8lclUhGUyRiPdKY65~LVaqlPCA#charlie-europe-cliff
 Name: InflatableFungibleAsset
 Type-Lib: RGBContract
 Type-Lib: RGBCommit
@@ -12,7 +12,7 @@ Alu-Lib: alu:jotmCWgy-_LVBNaf-7EN2ojd-6fBfSsp-LhbsJVG-n~P~isc#kiwi-maze-parade
 Alu-Lib: alu:uNTD5U2U-rbc3n_4-diMk8GP-9iVshKp-S22y3ll-Nhi_1Ik#capitan-option-halt
 Alu-Lib: alu:8ZoK~3mI-2va6GiE-0QWivgD-lYSMUpA-TiLV7Bu-bd5r5c4#profile-satire-address
 Alu-Lib: alu:8jt~afZ~-w2xzAGe-cerJDDO-giCINh4-UhzjoK4-91qx3Ko#motor-ricardo-chief
-Check-SHA256: c0379bdb5c781ce287f25c8046530d2ba9ae5fd7981be145881ddcc127298258
+Check-SHA256: ef282b3c912eaeeada3989c17cf813428d51ace0981a445e661f680a17dbec6d
 
 000+BZf0y@bYWs_Wkz*wXK7+=WkGXuWpn}P1Bi@RWn((=JC(Q18jXtb+QHlu3zu?H+0@$e$59-Pgb-nD
 Y;SjEWJzvjY+-b1Z*C3I2V0BBR5&sPN*yA;lp<^AQ;QQiCWsumMiT;fc;H-Y_W=L^1$1R{ZFAZOh>Tce
@@ -26,7 +26,7 @@ DXjoK0RR95ZeeX@ybC`oa<{~<8e<H$)BgyIuQd>p?nYaleMc%`0D|O6*W>{J00(4cbYW?1bG-{)1H>1N
 sg8a>I`c#0nSFF19TD^=GS9xEuuG0V@n0eV000Saa%E#_b7^mG!3&E_!@RrH!)ap}s`j4vuZjyDb)350
 l@6~h!*@#%01yBF{|aJta&A&(VRLV8!wW^{#qC#VXiudFcFp%uVi1f=H@jx5(Mkv5Gp0y!&vpR-00wkv
 V{2t{1E3E92nu0yb7gc-cWz~J5GSe+0SFRlZf0y@bZKvHL2PVqcVTX0WltZh4*&^lX>My$X=iA3P#*vZ
-(FXwl0RY+u0RRC2+Xn#v0RY?w00031-3I^w0RXuR0RRC2ybAyT0RX)V0RRC2!wUfb0RRJ_4*&rF|EdoF
+(FXwl0RY+u0RRC2+Xn#v0RY?w00031-3I^w0RXuR0RRC2ybAyT0RX)V0RRC2!wUca0RRJ_4*&rF|EdoF
 0RR824*&oG00Hru3jcYC+V;8{Av8f~uYfsNNX01uIEz=XZf)Lc<<0;A20$MH=mP=T2LS*900F8G0RaF1
 0-z580RR804*&rF{{iwle`)rA!)$W^XPkPnLk#F52!mnaNOO*Yxc6GI+^PTo2Wf6*Y+-a|N*@3N-v<By
 0RZ3!00031!3zKY0RRJ_4*&rF|EdoF0RR824*&oG0005F)WhXXl&!ZnpY9!q$vhbUVphmXr7gD0d1W>j

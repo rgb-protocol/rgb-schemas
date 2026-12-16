@@ -61,8 +61,8 @@ use crate::{
 };
 
 pub const IFA_SCHEMA_ID: SchemaId = SchemaId::from_array([
-    0xac, 0x93, 0xd1, 0xb8, 0x1e, 0x90, 0x05, 0x67, 0x56, 0x37, 0x43, 0xf1, 0x45, 0x89, 0x2f, 0x8e,
-    0x83, 0xa1, 0xde, 0xad, 0xed, 0xcb, 0xf2, 0x35, 0xe8, 0x63, 0xd8, 0x0d, 0xa6, 0xa3, 0x78, 0x14,
+    0xa7, 0x38, 0xe1, 0x30, 0x57, 0x04, 0x3c, 0x1c, 0xeb, 0xe4, 0xac, 0xa6, 0x2f, 0xc9, 0x5c, 0x95,
+    0x48, 0x46, 0x53, 0x24, 0x62, 0x3d, 0xd2, 0x98, 0xeb, 0x9f, 0xcb, 0x55, 0xaa, 0xa5, 0x3c, 0x20,
 ]);
 
 /// Field name of the global state carrying the burned amount for `assignment_type`.
@@ -331,7 +331,7 @@ fn ifa_schema() -> Schema {
         genesis: GenesisSchema {
             metadata: none!(),
             globals: tiny_bmap! {
-                GS_TICKER => Occurrences::Once,
+                GS_TICKER => Occurrences::NoneOrOnce,
                 GS_NAME => Occurrences::Once,
                 GS_DETAILS => Occurrences::NoneOrOnce,
                 GS_PRECISION => Occurrences::Once,
@@ -498,13 +498,11 @@ impl<S: ContractStateRead> SchemaWrapper<S> for IfaWrapper<S> {
 }
 
 impl<S: ContractStateRead> IfaWrapper<S> {
-    pub fn ticker(&self) -> UnicodeTicker {
-        let strict_val = &self
-            .0
+    pub fn ticker(&self) -> Option<UnicodeTicker> {
+        self.0
             .global("ticker")
             .next()
-            .expect("IFA requires global state `ticker` to have at least one item");
-        UnicodeTicker::from_strict_val_unchecked(strict_val)
+            .map(|strict_val| UnicodeTicker::from_strict_val_unchecked(&strict_val))
     }
 
     pub fn name(&self) -> Name {

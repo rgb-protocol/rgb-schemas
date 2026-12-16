@@ -47,8 +47,8 @@ use crate::{
 };
 
 pub const PFA_SCHEMA_ID: SchemaId = SchemaId::from_array([
-    0xe6, 0x52, 0xfb, 0x21, 0x0b, 0x02, 0xbd, 0xdb, 0x72, 0x7a, 0x87, 0x1f, 0x46, 0x9c, 0xf4, 0x5c,
-    0x7e, 0xe3, 0xbc, 0x66, 0x9d, 0x47, 0x1a, 0xe9, 0x43, 0xb1, 0x8d, 0x24, 0xa4, 0x32, 0x93, 0xf3,
+    0x95, 0x5d, 0x9c, 0x25, 0x8c, 0xfe, 0xc5, 0x8e, 0x54, 0xc7, 0x7f, 0xaa, 0xb2, 0xb2, 0xfb, 0xd4,
+    0x3d, 0x29, 0xf3, 0xa1, 0x54, 0x94, 0x00, 0x97, 0xff, 0xde, 0x27, 0xe8, 0x01, 0x1c, 0xe5, 0x33,
 ]);
 
 pub(crate) fn pfa_lib_transition() -> Lib {
@@ -143,7 +143,7 @@ fn pfa_schema() -> Schema {
         genesis: GenesisSchema {
             metadata: none!(),
             globals: tiny_bmap! {
-                GS_TICKER => Occurrences::Once,
+                GS_TICKER => Occurrences::NoneOrOnce,
                 GS_NAME => Occurrences::Once,
                 GS_DETAILS => Occurrences::NoneOrOnce,
                 GS_PRECISION => Occurrences::Once,
@@ -213,13 +213,11 @@ impl<S: ContractStateRead> SchemaWrapper<S> for PfaWrapper<S> {
 }
 
 impl<S: ContractStateRead> PfaWrapper<S> {
-    pub fn ticker(&self) -> UnicodeTicker {
-        let strict_val = &self
-            .0
+    pub fn ticker(&self) -> Option<UnicodeTicker> {
+        self.0
             .global("ticker")
             .next()
-            .expect("PFA requires global state `ticker` to have at least one item");
-        UnicodeTicker::from_strict_val_unchecked(strict_val)
+            .map(|strict_val| UnicodeTicker::from_strict_val_unchecked(&strict_val))
     }
 
     pub fn name(&self) -> Name {

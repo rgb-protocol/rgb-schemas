@@ -1,5 +1,5 @@
 -----BEGIN RGB SCHEMA DEFINITION-----
-Id: rgb:sch:5lL7IQsCvdtyeocfRpz0XH7jvGadRxrpQ7GNJKQyk~M#alert-film-match
+Id: rgb:sch:lV2cJYz_xY5Ux3_qsrL71D0p86FUlACX~94n6AEc5TM#camel-magnum-ladder
 Name: PermissionedFungibleAsset
 Type-Lib: RGBContract
 Type-Lib: RGBUnicodeTicker
@@ -7,7 +7,7 @@ Type-Lib: Std
 Type-Lib: Bitcoin
 Alu-Lib: alu:PhKH0gGv-2qzTq19-qB1FoMX-Ri6tAnB-PEmb7aj-n8gDPqY#hilton-user-credit
 Alu-Lib: alu:xVZdYngf-pg79DLg-91z~zKl-FuI5dA2-oik7qGw-aYq09MM#numeric-student-gyro
-Check-SHA256: 25684707500fa4ab69bf123300a0e86ca1d1c4eea903b90c1ea280294fa577a2
+Check-SHA256: 579aacb9bde04f126677a563dba18b1bdbdd1e5ec255853766890dd2ec9a0d54
 
 000?KWpZt4b8~5LZe?Ufb#7;AVr*qWb8}^M00+?rTZ_k3I5GuF9U{JzB5UVUixWB~h#a~`69Ra6;9P9?
 0RR96bY*gFbJ_=pj96u3I`KP|x6K-jit^gQ+!PC!a#7jT+VjUz9FBwm000bWb8~fNWK(r;aBO+G3xHn5
@@ -15,7 +15,7 @@ yi*d$L6AgUp=zPPiV5QY=rTIbu4*Gf3Ms7sJplj!1a4t%WxNYND{{BQuNq?vw$uLzi?1~hlkP@ao_$9u
 VE}^UN!R27000MMWprU_Y;(N}T?51yjj4`)KRWY6<C%SQARQ6(Co<2zqOePjKk;880RR9AaB^j1X>)0B
 ZoUi60`p5X41*Y!(*>feQhMejN72A5vhxg2YMS)OS3rLO000JXbz*B}dBY1u=f&+;X=qQS2X@W(QDP8`
 OE<e_tI<ja;WMU4anE)E000JbX=7_;asi+Z0SF3Vb8}^MPj_x*au6o~2hj%s0098n2LS*90J#eR0098J
-3jhEC0KE$V0098L3jqKD0K*Fb00962pbr56|Nj9#5{J?OuiC8Bt6ypdQD`xAV(QQ*1o0+swxgfO13snz
+3jhEC0KE$V0098L3jqKD0K*Fa00962pbr56|Nj9#5{J?OuiC8Bt6ypdQD`xAV(QQ*1o0+swxgfO13snz
 009su0004?4*>xG{{f&60RaF10mW8bVt5~>4*d+cJ=Z_;Dp77Dmq6Nxr0$`xX^OP;!vFvXbaG*Cb7p07
 0iX{A1yt7gAHvFY&+kT#mK+yr#G77AX0Gpb+V!>0(lW*w3sOfyLvL<$a$#e10)mO_O%DrjRIhYP1?a)o
 og)LLTw}}6rDvG=`c^zKY6DYrWaYP+7}43;wt05ym5?5D)I=t%dM}hoanX<GxIB)x0tZ5AbYpL6ZUP5F
