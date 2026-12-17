@@ -22,10 +22,10 @@ name = "schemata"
 amplify = "=4.8.1"
 rgb-strict-types = "~1.0.7"
 rgb-aluvm = "=0.11.2-rc.3"
-rgb-ops = { version = "=0.11.2-rc.3", features = ["fs"] }
+rgb-ops = { version = "=0.11.2-rc.4", features = ["fs"] }
 
 [dev-dependencies]
-rgb-ops = { version = "=0.11.2-rc.3", features = [
+rgb-ops = { version = "=0.11.2-rc.4", features = [
     "fs",
     "serde",
     "sqlite",
@@ -44,7 +44,3 @@ log = [
 fs = [
     "rgb-ops/fs",
 ]
-
-[patch.crates-io]
-rgb-ops = { git = "https://github.com/rgb-protocol/rgb-ops", rev = "9eefab3" }
-rgb-invoicing = { git = "https://github.com/rgb-protocol/rgb-ops", rev = "9eefab3" }
